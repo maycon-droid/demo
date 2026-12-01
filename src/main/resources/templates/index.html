@@ -4,23 +4,157 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tarefas</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f9;
+        color: #1f2937;
+        margin: 24px 0;
+      }
+
+      section {
+        background-color: #ffffff;
+        border: 1px solid #d1d5db;
+        padding: 16px;
+        border-radius: 8px;
+        margin: 0 auto 20px auto;
+        width: 70%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      }
+
+      form {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      #prioritaria {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      input[type="text"],
+      select {
+        border: 1px solid #9ca3af;
+        background-color: #f9fafb;
+        color: #111827;
+        border-radius: 5px;
+        padding: 6px 10px;
+      }
+
+      input[type="text"]:focus,
+      select:focus {
+        outline: none;
+        border-color: #2563eb;
+        background-color: #ffffff;
+      }
+
+      button {
+        border: none;
+        border-radius: 5px;
+        padding: 6px 12px;
+        font-weight: bold;
+        cursor: pointer;
+        color: #ffffff;
+        background-color: #2563eb;
+      }
+
+      button:hover {
+        opacity: 0.9;
+      }
+
+      /* Cores específicas por ação na tabela */
+      form[action*="/concluir"] button {
+        background-color: #16a34a;
+      }
+
+      form[action*="/cancelar"] button {
+        background-color: #dc2626;
+      }
+
+      form[action*="/prioridade"] button {
+        background-color: #d97706;
+      }
+
+      .links {
+        display: flex;
+        gap: 16px;
+        margin-top: 4px;
+      }
+
+      .links a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .links a:hover {
+        text-decoration: underline;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 8px;
+      }
+
+      th {
+        background-color: #e5e7eb;
+        color: #111827;
+        padding: 10px 14px;
+        text-align: center;
+      }
+
+      td {
+        background-color: #f9fafb;
+        padding: 10px 14px;
+        text-align: center;
+        border-top: 1px solid #e5e7eb;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .acoes {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        align-items: center;
+      }
+
+      h2 {
+        text-align: center;
+        margin: 0;
+        width: 100%;
+        color: #111827;
+      }
+    </style>
   </head>
   <body>
     <section>
       <h2>Nova Tarefa</h2>
-      <form th:action="@{/cadastrar}" method="post">
-        <label for="descricao">Descrição:</label>
-        <input type="text" id="descricao" name="descricao" required />
-
-        <label>
-          <input type="checkbox" name="prioritaria" value="true" /> Prioritária
-        </label>
-        <button type="submit">Adicionar</button>
+      <form class="formulario" th:action="@{/cadastrar}" method="post">
+        <div>
+          <label for="titulo">Título:</label>
+          <input type="text" id="titulo" name="titulo" required />
+        </div>
+        <div id="prioritaria">
+          <label>
+            <input type="checkbox" name="prioritaria" value="true" />
+            Prioritária
+          </label>
+          <button id="adicionar" type="submit">Adicionar</button>
+        </div>
       </form>
     </section>
     <section>
       <h2>Pesquisar Tarefas</h2>
-      <form action="@{/}" method="get">
+      <form th:action="@{/}" method="get">
         <input type="text" name="título" placeholder="Título da tarefa" />
 
         <select name="status">
@@ -37,10 +171,47 @@
         </select>
         <button type="submit">Pesquisar</button>
       </form>
-      <div>
+      <div class="links">
         <a th:href="@{/}">Ver todas as tarefas</a>
         <a th:href="@{/(apenasConcluidas)}">Ver tarefas concluídas</a>
       </div>
+    </section>
+
+    <section>
+      <h2>Lista de Tarefas</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Título</th>
+            <th>Status</th>
+            <th>Prioritária</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="tarefa : ${tarefas}">
+            <td th:text="${tarefa.titulo}"></td>
+            <td th:text="${tarefa.status}"></td>
+            <td th:text="${tarefa.prioritaria}"></td>
+            <td>
+              <div class="acoes">
+                <form
+                  th:action="@{/concluir/{id}(id=${tarefa.id})}"
+                  method="post"
+                >
+                  <button type="submit">Concluir</button>
+                </form>
+                <form
+                  th:action="@{/cancelar/{id}(id=${tarefa.id})}"
+                  method="post"
+                >
+                  <button type="submit">Cancelar</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </section>
   </body>
 </html>

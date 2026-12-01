@@ -15,7 +15,8 @@ public class Tarefa {
 
     private Status status;
     
-
+    public Tarefa() {
+    }
     public Tarefa(String titulo, boolean prioritaria) {
         this.titulo = titulo;
         this.prioritaria = prioritaria;
