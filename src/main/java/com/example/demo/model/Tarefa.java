@@ -1,14 +1,22 @@
 package com.example.demo.model;
 import com.example.demo.enums.Status;
 
-public class Tarefa {
-    private long id;
-    private String titulo;
-    private boolean prioritaria;
-    private Status status;
+import jakarta.persistence.*;
 
-    public Tarefa(long id, String titulo, boolean prioritaria) {
-        this.id = id;
+@Entity 
+public class Tarefa {
+    @Id 
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long id;
+
+    private String titulo;
+
+    private boolean prioritaria;
+
+    private Status status;
+    
+
+    public Tarefa(String titulo, boolean prioritaria) {
         this.titulo = titulo;
         this.prioritaria = prioritaria;
         this.status = Status.PENDENTE;

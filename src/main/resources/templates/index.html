@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tarefas</title>
+  </head>
+  <body>
+    <section>
+      <h2>Nova Tarefa</h2>
+      <form th:action="@{/cadastrar}" method="post">
+        <label for="descricao">Descrição:</label>
+        <input type="text" id="descricao" name="descricao" required />
+
+        <label>
+          <input type="checkbox" name="prioritaria" value="true" /> Prioritária
+        </label>
+        <button type="submit">Adicionar</button>
+      </form>
+    </section>
+    <section>
+      <h2>Pesquisar Tarefas</h2>
+      <form action="@{/}" method="get">
+        <input type="text" name="título" placeholder="Título da tarefa" />
+
+        <select name="status">
+          <option value="">Todos</option>
+          <option value="PENDENTE">Pendente</option>
+          <option value="CONCLUIDA">Concluída</option>
+          <option value="CANCELADA">Cancelada</option>
+        </select>
+
+        <select name="prioridade">
+          <option value="">Todos</option>
+          <option value="true">Prioritária</option>
+          <option value="false">Não Prioritária</option>
+        </select>
+        <button type="submit">Pesquisar</button>
+      </form>
+      <div>
+        <a th:href="@{/}">Ver todas as tarefas</a>
+        <a th:href="@{/(apenasConcluidas)}">Ver tarefas concluídas</a>
+      </div>
+    </section>
+  </body>
+</html>
