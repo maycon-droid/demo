@@ -75,12 +75,9 @@
         background-color: #16a34a;
       }
 
+
       form[action*="/cancelar"] button {
         background-color: #dc2626;
-      }
-
-      form[action*="/prioridade"] button {
-        background-color: #d97706;
       }
 
       .links {
@@ -155,7 +152,7 @@
     <section>
       <h2>Pesquisar Tarefas</h2>
       <form th:action="@{/}" method="get">
-        <input type="text" name="título" placeholder="Título da tarefa" />
+        <input type="text" name="titulo" placeholder="Título da tarefa" />
 
         <select name="status">
           <option value="">Todos</option>
@@ -164,7 +161,7 @@
           <option value="CANCELADA">Cancelada</option>
         </select>
 
-        <select name="prioridade">
+        <select name="prioritaria">
           <option value="">Todos</option>
           <option value="true">Prioritária</option>
           <option value="false">Não Prioritária</option>
@@ -173,7 +170,7 @@
       </form>
       <div class="links">
         <a th:href="@{/}">Ver todas as tarefas</a>
-        <a th:href="@{/(apenasConcluidas)}">Ver tarefas concluídas</a>
+        <a th:href="@{/(apenasConcluidas=true)}">Ver tarefas concluídas</a>
       </div>
     </section>
 
@@ -197,7 +194,7 @@
               <div class="acoes">
                 <form
                   th:action="@{/concluir/{id}(id=${tarefa.id})}"
-                  method="post"
+                  method="post" class="concluir-form"
                 >
                   <button type="submit">Concluir</button>
                 </form>
@@ -206,6 +203,7 @@
                   method="post"
                 >
                   <button type="submit">Cancelar</button>
+                </form>
               </div>
             </td>
           </tr>
