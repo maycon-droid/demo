@@ -81,7 +81,6 @@ public class TarefaIntegrationTest {
         assertEquals(tarefa.getId(), concluidas.get(0).getId());
         assertEquals(Status.CONCLUIDA, concluidas.get(0).getStatus());
     }
-}
 
 @Test
 public void devePesquisarTarefasPorTitulo() {
@@ -93,4 +92,5 @@ public void devePesquisarTarefasPorTitulo() {
 
     assertEquals(1, resultado.size());
     assertEquals("Estudar Java", resultado.get(0).getTitulo());
+}
 }
