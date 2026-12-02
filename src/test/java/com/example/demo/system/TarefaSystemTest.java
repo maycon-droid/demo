@@ -157,4 +157,27 @@ public class TarefaSystemTest {
                 "//tbody/tr[td[1]='" + pendente + "']"
         )).isEmpty());
     }
+
+@Test
+public void devePesquisarTarefaPelaInterface() {
+    String titulo = "Java-" + UUID.randomUUID();
+    String outra = "Material-" + UUID.randomUUID();
+
+    cadastrarTarefa(titulo, false);
+    cadastrarTarefa(outra, false);
+
+    driver.findElement(By.cssSelector(
+        "input[placeholder='Título da tarefa']"
+    )).sendKeys(titulo);
+
+    clicarEAguardar(By.xpath(
+        "//button[text()='Pesquisar']"
+    ));
+
+    assertTrue(buscarLinha(titulo).isDisplayed());
+
+    assertTrue(driver.findElements(By.xpath(
+        "//tbody/tr[td[1]='" + outra + "']"
+    )).isEmpty());
+}
 }
