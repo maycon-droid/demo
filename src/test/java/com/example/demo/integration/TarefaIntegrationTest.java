@@ -82,3 +82,15 @@ public class TarefaIntegrationTest {
         assertEquals(Status.CONCLUIDA, concluidas.get(0).getStatus());
     }
 }
+
+@Test
+public void devePesquisarTarefasPorTitulo() {
+    tarefaService.cadastrar("Estudar Java", false);
+    tarefaService.cadastrar("Comprar Material", true);
+
+    var resultado = tarefaService.pesquisar(
+            "Java", null, null);
+
+    assertEquals(1, resultado.size());
+    assertEquals("Estudar Java", resultado.get(0).getTitulo());
+}
