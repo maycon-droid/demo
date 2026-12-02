@@ -1,9 +1,9 @@
-#Equipe
+Equipe
 - Cícero Arthur Otaviano Feitosa
 - Francisco Maycon Santana Silva
 - João Kyldery Catanão da Silva
 
-## Gerenciador de Tarefas
+# Gerenciador de Tarefas
 
 Aplicação web desenvolvida com Java e Spring Boot para gerenciamento de tarefas, permitindo cadastrar, consultar, pesquisar e acompanhar atividades por meio de uma interface simples e intuitiva.
 
